@@ -6,20 +6,43 @@
 
 ## 📑 Table of Contents
 
-1. [🌟 Fundamentals of Weight Initialization](#1--fundamentals-of-weight-initialization)
-2. [📖 Core Terminology & Concepts](#2--core-terminology--concepts)
-3. [⚠️ The Problems: Vanishing, Exploding & Symmetry](#3--the-problems-vanishing-exploding--symmetry)
-4. [🛠️ Classical & Naive Initialization Methods](#4--classical--naive-initialization-methods)
-5. [🚀 Modern Variance-Preserving Initialization Methods](#5--modern-variance-preserving-initialization-methods)
-6. [📊 Comprehensive Comparison Table](#6--comprehensive-comparison-table)
-7. [🔬 Advanced Initialization Concepts](#7--advanced-initialization-concepts)
-8. [💻 Practical Code Examples (PyTorch & TensorFlow/Keras)](#8--practical-code-examples-pytorch--tensorflowkeras)
-9. [🧪 Practical Mini-Project: Activation Variance & Gradient Flow Benchmark](#9--practical-mini-project-activation-variance--gradient-flow-benchmark)
-10. [🌍 Real-World Use Cases & Best Practices](#10--real-world-use-cases--best-practices)
-11. [🚫 Common Mistakes & Debugging Checklist](#11--common-mistakes--debugging-checklist)
-12. [🎯 Technical Interview Questions & Answers](#12--technical-interview-questions--answers)
-13. [⚡ Quick Revision & Visual Roadmap](#13--quick-revision--visual-roadmap)
-14. [📚 Official Documentation & References](#14--official-documentation--references)
+- [🧠 Weight Initialization Techniques in Deep Learning](#-weight-initialization-techniques-in-deep-learning)
+  - [📑 Table of Contents](#-table-of-contents)
+  - [1. 🌟 Fundamentals of Weight Initialization](#1--fundamentals-of-weight-initialization)
+    - [🎯 Why Does Initialization Matter?](#-why-does-initialization-matter)
+  - [2. 📖 Core Terminology \& Concepts](#2--core-terminology--concepts)
+  - [3. ⚠️ The Problems: Vanishing, Exploding \& Symmetry](#3-️-the-problems-vanishing-exploding--symmetry)
+    - [3.1 🪞 The Symmetry Problem](#31--the-symmetry-problem)
+    - [3.2 📉 Vanishing Gradients \& Activations](#32--vanishing-gradients--activations)
+    - [3.3 📈 Exploding Gradients \& Activations](#33--exploding-gradients--activations)
+  - [4. 🛠️ Classical \& Naive Initialization Methods](#4-️-classical--naive-initialization-methods)
+    - [4.1 Zero Initialization](#41-zero-initialization)
+    - [4.2 Constant Initialization](#42-constant-initialization)
+    - [4.3 Small Random Initialization](#43-small-random-initialization)
+    - [4.4 Large Random Initialization](#44-large-random-initialization)
+  - [5. 🚀 Modern Variance-Preserving Initialization Methods](#5--modern-variance-preserving-initialization-methods)
+    - [5.1 ⚖️ Xavier / Glorot Initialization (2010)](#51-️-xavier--glorot-initialization-2010)
+    - [5.2 🔥 He / Kaiming Initialization (2015)](#52--he--kaiming-initialization-2015)
+    - [5.3 🌿 LeCun Initialization (1998 / 2017)](#53--lecun-initialization-1998--2017)
+  - [6. 📊 Comprehensive Comparison Table](#6--comprehensive-comparison-table)
+  - [7. 🔬 Advanced Initialization Concepts](#7--advanced-initialization-concepts)
+    - [7.1 📐 Orthogonal Initialization](#71--orthogonal-initialization)
+    - [7.2 🔁 Fixup \& Zero-Init Residual Branches](#72--fixup--zero-init-residual-branches)
+    - [7.3 🤖 Transformer / LLM Initialization (GPT-2 / BERT Style)](#73--transformer--llm-initialization-gpt-2--bert-style)
+    - [7.4 ⚡ Data-Dependent Initialization (LSUV)](#74--data-dependent-initialization-lsuv)
+  - [8. 💻 Practical Code Examples (PyTorch \& TensorFlow/Keras)](#8--practical-code-examples-pytorch--tensorflowkeras)
+    - [8.1 PyTorch (`torch.nn.init`)](#81-pytorch-torchnninit)
+    - [8.2 TensorFlow / Keras (`tf.keras.initializers`)](#82-tensorflow--keras-tfkerasinitializers)
+  - [9. 🧪 Practical Mini-Project: Activation Variance \& Gradient Flow Benchmark](#9--practical-mini-project-activation-variance--gradient-flow-benchmark)
+  - [10. 🌍 Real-World Use Cases \& Best Practices](#10--real-world-use-cases--best-practices)
+    - [Decision Flowchart](#decision-flowchart)
+    - [✅ Best Practices](#-best-practices)
+  - [11. 🚫 Common Mistakes \& Debugging Checklist](#11--common-mistakes--debugging-checklist)
+  - [12. 🎯 Technical Interview Questions \& Answers](#12--technical-interview-questions--answers)
+  - [13. ⚡ Quick Revision \& Visual Roadmap](#13--quick-revision--visual-roadmap)
+    - [🔑 Key Formulas Cheat Sheet](#-key-formulas-cheat-sheet)
+    - [🗺️ Quick One-Line Takeaways](#️-quick-one-line-takeaways)
+  - [14. 📚 Official Documentation \& References](#14--official-documentation--references)
 
 ---
 
@@ -371,6 +394,10 @@ $$\sigma = \sqrt{\frac{1}{n_{in}}}$$
 - **SELU** → `LeCun`.
 - **RNNs / LSTMs** → `Orthogonal`.
 
+---
+---
+> ⭐ **Featured Resource:** [DeepLearning.AI — Initializing Neural Networks](https://www.deeplearning.ai/ai-notes/initialization/index.html)
+> Interactive guide covering zero, random, Xavier, and He initialization with visual intuition.
 ---
 
 ## 14. 📚 Official Documentation & References
